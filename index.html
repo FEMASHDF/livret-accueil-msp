@@ -19,7 +19,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="livret-css">
-.pg{position:relative;width:100%;max-width:640px;margin:0 auto 28px;aspect-ratio:210/297;background:#fdf4e3;color:#1f2a55;container-type:inline-size;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,70,.18);font-family:Lato,system-ui,sans-serif}
+.pg{position:relative;width:100%;max-width:640px;margin:0 auto 28px;aspect-ratio:210/297;background:#fdf4e3;color:#1f2a55;container-type:inline-size;overflow:clip;box-shadow:0 6px 24px rgba(20,30,70,.18);font-family:Lato,system-ui,sans-serif}
 .in{position:relative;font-size:2.35cqw;line-height:1.45;padding:9em 8em 7em 5em;min-height:100%}
 .pg h2{font-size:3em;line-height:1.05;font-weight:900;margin:0;color:var(--c)}
 .pg h3{font-size:1.15em;font-weight:900;margin:0 0 .5em;color:var(--c)}
@@ -67,7 +67,7 @@ button{cursor:pointer}
 .urg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
 .urg div{display:flex;gap:.7em;align-items:center;background:#fff;border-radius:.6em;padding:.55em .7em}
 .urg strong{flex:none;min-width:3.6em;text-align:center;background:var(--c);color:#fff;border-radius:.4em;padding:.2em .4em;font-size:1.15em;font-weight:900}
-@media print{@page{size:A4;margin:0}.pg{width:210mm;max-width:none;margin:0;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{@page{size:A4;margin:0}.pg{width:210mm;max-width:none;margin:0;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card,.urg div,.p1,.tb tr,.wk tr{break-inside:avoid}}
 </style>
 </head>
 <body>
