@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Livret d'accueil MSP</title>
+<meta name="claude:search" content="Outil de création d'un livret d'accueil pour une maison de santé pluriprofessionnelle. On remplit un formulaire guidé rubrique par rubrique et le livret se met en page en direct, page par page, comme une brochure A4. Les données s'exportent dans un fichier à partager et le livret s'exporte prêt à imprimer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f5,#141824);--panel:light-dark(#fff,#1d2232);--ink:light-dark(#1b2240,#e8eaf2);--mute:light-dark(#5d6480,#a3a9bf);--line:light-dark(#dde0ea,#323a52);--navy:#1f3c88;--pink:#e0307a;--field:light-dark(#f7f8fb,#161b29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f9b233;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="livret-css">
+.pg{position:relative;width:100%;max-width:640px;margin:0 auto 28px;aspect-ratio:210/297;background:#fdf4e3;color:#1f2a55;container-type:inline-size;overflow:hidden;box-shadow:0 6px 24px rgba(20,30,70,.18);font-family:Lato,system-ui,sans-serif}
+.in{position:relative;font-size:2.35cqw;line-height:1.45;padding:9em 8em 7em 5em;min-height:100%}
+.pg h2{font-size:3em;line-height:1.05;font-weight:900;margin:0;color:var(--c)}
+.pg h3{font-size:1.15em;font-weight:900;margin:0 0 .5em;color:var(--c)}
+.pg p{margin:0 0 .45em}
+.pg b{font-weight:700}
+.bars{position:absolute;width:22em;height:14em;pointer-events:none}
+.bars i{position:absolute;width:12em;height:3.4em;border-radius:2em;transform:rotate(-40deg)}
+.bars.tl{left:-6em;top:-3em}.bars.tr{right:-6em;top:-4em}.bars.bl{left:-6em;bottom:-5em}
+.bars i:nth-child(1){left:0;top:4em;background:#e0307a}.bars i:nth-child(2){left:4em;top:4.5em;background:#f9b233}.bars i:nth-child(3){left:7em;top:6em;background:#3b4fa0}
+.bars.bl i:nth-child(1){background:#3b4fa0}.bars.bl i:nth-child(3){background:#e0307a}
+.tab{position:absolute;right:0;top:3em;width:3.4em;padding:1em 0;background:var(--c);color:#fff;font-weight:900;font-size:.95em;writing-mode:vertical-rl;text-align:center;letter-spacing:.06em}
+.hd{display:flex;align-items:center;gap:.8em;margin-bottom:1.6em}
+.num{flex:none;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:.35em;background:var(--c);color:#fff;font-weight:900;font-size:1.3em}
+.card{background:#fff;border-radius:.7em;padding:1.1em 1.3em;margin-bottom:1.1em;border-top:.35em solid var(--c)}
+.kv{display:flex;gap:.5em;flex-wrap:wrap}.kv b{color:#3a4470}
+.ar b{display:block;color:#3a4470}
+.ph{color:#9aa0b8;font-style:italic;font-weight:400}
+.wk{width:100%;border-collapse:collapse;margin:.3em 0 .6em}
+.wk td{padding:.28em .5em;border-bottom:1px solid #eadfc9}.wk td:first-child{width:7em;font-weight:700;color:var(--c)}
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em;margin:.3em 0 .6em}
+.p1{display:flex;gap:.6em;align-items:flex-start;background:#fdf4e3;border-radius:.6em;padding:.6em}
+.av{flex:none;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:.9em}
+.p1 small{display:block;font-size:.85em;color:#5a6286}
+.tb{width:100%;border-collapse:collapse;margin:.3em 0 .6em;font-size:.95em}
+.tb th{text-align:left;background:var(--c);color:#fff;padding:.35em .55em;font-weight:700}
+.tb td{padding:.35em .55em;border-bottom:1px solid #eadfc9;vertical-align:top}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;margin:.3em 0 .6em}
+.chips span{background:var(--c);color:#fff;border-radius:2em;padding:.2em .8em;font-weight:700;font-size:.9em}
+.ft{position:absolute;left:5em;right:5em;bottom:2.4em;display:flex;justify-content:space-between;font-size:.85em;color:#6a7196}
+.ft b{font-size:1.4em;color:#1f2a55}
+.hide .empty{display:none}
+.cov .in{padding:0;height:100%}
+.logo{position:absolute;right:7%;top:5%;width:20%;aspect-ratio:1;background:#f9b233;display:grid;place-items:center;font-weight:700;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.house{position:absolute;left:8%;right:8%;top:22%}
+.house svg{width:100%;display:block}
+.dome{position:absolute;left:15%;right:15%;bottom:15%;aspect-ratio:2/1;background:#e0307a;border-radius:50% 50% 0 0/100% 100% 0 0;display:grid;place-items:center;text-align:center;color:#1f1f2e}
+.dome strong{font-size:6em;line-height:1;font-weight:900;display:block;padding-top:.3em}
+.dome strong::after{content:"";display:block;width:70%;height:.06em;margin:.25em auto 0;background:#1f1f2e}
+.cname{position:absolute;left:12%;right:12%;bottom:5%;border-bottom:2px solid #3b4fa0;padding-bottom:.3em;font-size:1.6em;font-weight:700}
+.cname span{font-weight:400;color:#5a6286}
+.som li{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.9em 0;border-bottom:2px solid #1f3c88;font-size:1.25em}
+.som ol{list-style:none;margin:2em 0 0;padding:0}
+.som i{font-style:normal;display:grid;place-items:center;width:1.6em;height:1.6em;background:var(--c);color:#fff;font-weight:900;font-size:.85em}
+.urg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.urg div{display:flex;gap:.7em;align-items:center;background:#fff;border-radius:.6em;padding:.55em .7em}
+.urg strong{flex:none;min-width:3.6em;text-align:center;background:var(--c);color:#fff;border-radius:.4em;padding:.2em .4em;font-size:1.15em;font-weight:900}
+@media print{@page{size:A4;margin:0}.pg{width:210mm;max-width:none;margin:0;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;background:var(--navy);color:#fff}
+.top h1{font-size:20px;line-height:1.1;margin:0;font-weight:900;flex:1 1 220px}
+.top h1 small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700}
+.btn.main{background:var(--pink);border-color:var(--pink)}
+.btn:hover{filter:brightness(1.1)}
+#status{font-size:13px;opacity:.85;width:100%}
+@media(min-width:900px){#status{width:auto}}
+</style>
+<header class="top">
+  <h1>Livret d'accueil de la MSP<small>Trame proposée par la FEMAS Hauts-de-France</small></h1>
+  <div class="acts">
+    <button class="btn" id="bImport" type="button">Importer</button>
+    <button class="btn" id="bExport" type="button">Exporter les données</button>
+    <button class="btn main" id="bLivret" type="button">Livret prêt à imprimer</button>
+    <button class="btn" id="bPrint" type="button" hidden>Imprimer / PDF</button>
+  </div>
+  <span id="status">Saisie enregistrée sur cet appareil</span>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);height:calc(100vh - 64px)}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:16px 18px 60px}
+.pv{overflow-y:auto;padding:24px 20px 60px}
+.pvbar{max-width:640px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.pvbar label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+.pvbar input{width:20px;height:20px;accent-color:var(--pink)}
+.sw{display:none}
+@media(max-width:900px){.wrap{display:block;height:auto}.side,.pv{overflow:visible}.wrap[data-v=form] .pv,.wrap[data-v=prev] .side{display:none}.sw{display:flex;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.sw button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-weight:700}.sw button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}}
+</style>
+<div class="sw" id="sw"><button type="button" data-v="form" aria-pressed="true">Saisie</button><button type="button" data-v="prev" aria-pressed="false">Aperçu du livret</button></div>
+<div class="wrap" id="wrap" data-v="form">
+
+<style>
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;scroll-snap-type:x mandatory}
+.nav button{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:52px;min-height:52px;border-radius:10px;border:2px solid transparent;background:var(--field);font-weight:900}
+.nav button i{font-style:normal;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.nav button small{font-size:11px;font-weight:700;color:var(--mute)}
+.nav button[aria-current=true]{border-color:var(--ink)}
+.sh{margin:6px 0 4px}
+.sh h2{margin:0;font-size:26px;line-height:1.1;font-weight:900}
+.sh p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.sub{margin:24px 0 8px;font-size:15px;font-weight:900;padding-left:10px;border-left:4px solid var(--c)}
+.fl{display:block;margin:12px 0}
+.fl>span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.fl>em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:-2px 0 6px}
+.inp{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:16px}
+textarea.inp{resize:vertical;line-height:1.45}
+.wkf{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 8px;align-items:center;font-size:14px}
+.rw{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--field)}
+.rw .inp{background:var(--panel);margin-bottom:6px}
+.rw small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.lk{background:none;border:0;color:var(--pink);font-weight:700;min-height:36px;padding:0 4px;font-size:14px}
+.add{width:100%;min-height:44px;border:2px dashed var(--line);border-radius:10px;background:none;font-weight:700;color:var(--mute)}
+.ck{display:flex;gap:8px;align-items:center;min-height:40px}
+.ck input{width:20px;height:20px;accent-color:var(--pink)}
+.logoF{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logoF img{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.navb button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-weight:700}
+.note{margin-top:28px;padding:12px 14px;border-radius:10px;background:var(--field);font-size:13px;color:var(--mute)}
+</style>
+<aside class="side">
+  <nav class="nav" id="nav" aria-label="Rubriques"></nav>
+  <form id="form" autocomplete="off"></form>
+  <p class="note">Vos réponses sont enregistrées automatiquement dans ce navigateur, sur cet appareil. Aucune donnée n'est envoyée automatiquement. Pour continuer sur un autre ordinateur, ou pour partager votre livret avec votre référent FEMAS Hauts-de-France afin qu'il retravaille la mise en forme, utilisez « Exporter les données » puis transmettez le fichier par e-mail. Il pourra être réimporté ici.</p>
+  <button class="lk" id="bReset" type="button">Tout effacer et repartir de la trame vierge</button>
+</aside>
+
+<main class="pv" id="pvWrap">
+  <div class="pvbar"><span>Aperçu du livret, mis à jour pendant la saisie</span><label><input type="checkbox" id="hideEmpty"> Masquer les rubriques non remplies</label></div>
+  <div id="pv"></div>
+</main>
+</div>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(10,15,35,.55);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.box{background:var(--panel);color:var(--ink);border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.box h3{margin:0 0 8px;font-size:20px}
+.box p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.box textarea{width:100%;min-height:180px;font:13px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}
+.box .acts{justify-content:flex-end;margin-top:12px}
+.box .btn{color:var(--ink);border-color:var(--line)}
+.box .btn.main{color:#fff}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><h3 id="dT"></h3><p id="dP"></p><div id="dB"></div><div class="acts" id="dA"></div></div></div>
+<input type="file" id="fImp" accept=".json,application/json" hidden>
+<input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+
+<script>
+{
+const DAYS=[['lun','Lundi'],['mar','Mardi'],['mer','Mercredi'],['jeu','Jeudi'],['ven','Vendredi'],['sam','Samedi'],['dim','Dimanche']];
+const COV={id:'couv',t:'Couverture',c:'#1f3c88',d:'Le nom de la MSP et son logo apparaissent sur la couverture et en bas de chaque page.',f:[
+ {k:'nom',l:'Nom de la MSP',ty:'text'},{k:'commune',l:'Commune',ty:'text'},{k:'logo',l:'Logo',ty:'logo'}]};
+const S=[
+{id:'bienvenue',t:'Mot de bienvenue',tab:'BIENVENUE',c:'#3fa9a3',d:'Un message chaleureux signé par le gérant ou la gérante de la MSP.',f:[
+ {k:'message',l:'Message de bienvenue',ty:'area',r:8,def:'Bienvenue au sein de notre MSP !\n\nNous espérons que vous trouverez dans ce livret d’accueil des réponses à vos questions et que notre organisation vous permettra de vous épanouir professionnellement et de faire de belles rencontres.',h:'L’esprit de l’équipe, l’histoire de la MSP, ce qui la rend particulière.'},
+ {k:'signataire',l:'Signé par',ty:'text',h:'Nom et prénom'},{k:'fonction',l:'Fonction',ty:'text',def:'Gérant de la MSP'}]},
+{id:'equipe',t:'Présentation de l’équipe',tab:'ÉQUIPE',c:'#8e5bc9',d:'Qui fait quoi dans la MSP : professionnels, secrétariat et coordination.',f:[
+ {sub:'Équipe médicale'},{k:'medecins',l:'médecin',ty:'rows',card:1,cols:[['nom','Nom - Prénom'],['spe','Spécialité'],['msu','Maître de stage (MSU)','yn']]},
+ {sub:'Équipe paramédicale'},{k:'paramed',l:'professionnel',ty:'rows',card:1,cols:[['nom','Nom - Prénom'],['pro','Profession'],['jours','Jours de présence']]},
+ {sub:'Secrétariat'},{k:'secr',l:'secrétaire',ty:'rows',card:1,cols:[['nom','Nom - Prénom'],['tel','Téléphone']]},{k:'secrMail',l:'Adresse e-mail du secrétariat',ty:'text'},
+ {sub:'Coordination'},{k:'coordNom',l:'Coordinateur ou coordinatrice',ty:'text'},{k:'coordContact',l:'Contact',ty:'text'},{k:'coordPres',l:'Présentation succincte',ty:'area'},
+ {k:'appels',l:'Gestion des appels en dehors des horaires d’ouverture',ty:'week',h:'Ex. : renvoi vers le 15, médecin de garde, répondeur…'}]},
+{id:'pratique',t:'Organisation pratique',tab:'PRATIQUE',c:'#43a861',d:'Tout ce qu’il faut savoir pour se repérer et travailler au quotidien.',f:[
+ {k:'adresse',l:'Adresse de la MSP',ty:'text'},{k:'tel',l:'Téléphone de la MSP',ty:'text'},
+ {k:'hMSP',l:'Horaires de la MSP',ty:'week',h:'Ex. : 8 h - 20 h'},{k:'hSecr',l:'Horaires du secrétariat',ty:'week'},
+ {k:'acces',l:'Accès et stationnement',ty:'area'},{k:'locaux',l:'Locaux et vie pratique',ty:'area',h:'Clés ou badges, alarme, salle de pause, ménage, déchets de soins, Wi-Fi…'}]},
+{id:'juridique',t:'Organisation juridique',tab:'JURIDIQUE',c:'#c2185b',d:'Les structures juridiques de la MSP et leurs interlocuteurs.',f:[
+ {sub:'SISA'},{k:'sisaNom',l:'Nom de la SISA',ty:'text'},{k:'sisaGerant',l:'Gérant',ty:'text'},{k:'sisaAssoc',l:'Associés',ty:'area',r:3,h:'Nom - Prénom - Profession, un par ligne'},{k:'sisaCompta',l:'Expert-comptable',ty:'text'},
+ {sub:'SCM'},{k:'scm',l:'SCM',ty:'rows',h:'Ajoutez toutes les SCM s’il y en a plusieurs.',cols:[['nom','Nom de la SCM'],['gerant','Gérant'],['assoc','Associés'],['compta','Expert-comptable']]},
+ {sub:'SCI'},{k:'sciNom',l:'Nom de la SCI',ty:'text'},{k:'sciGerant',l:'Gérant',ty:'text'},{k:'sciAssoc',l:'Associés',ty:'area',r:3,h:'Nom - Prénom - Profession, un par ligne'},{k:'sciCompta',l:'Expert-comptable',ty:'text'}]},
+{id:'soins',t:'Organisation des soins',tab:'SOINS',c:'#ef8a17',d:'Le projet de santé et ce qu’il recouvre concrètement.',f:[
+ {sub:'Projet de santé de la MSP'},{k:'psDate',l:'Date de validation',ty:'text'},{k:'psLieu',l:'Où le trouver dans la MSP',ty:'text'},{k:'psResume',l:'Grandes orientations',ty:'area'},
+ {sub:'Missions de santé publique'},{k:'missions',l:'Missions de santé publique',ty:'area'},
+ {sub:'Parcours de soins coordonnés et protocoles'},{k:'protocoles',l:'protocole',ty:'rows',cols:[['intitule','Protocole'],['ref','Référent(s)']]},
+ {sub:'Programmes d’éducation thérapeutique'},{k:'etp',l:'Programmes d’ETP',ty:'area'},
+ {sub:'Parcours prioritaires'},{k:'parcours',l:'parcours',ty:'rows',cols:[['parcours','Parcours'],['ref','Référent(s)']]}]},
+{id:'travail',t:'Travail en équipe',tab:'TRAVAIL EN ÉQUIPE',c:'#2b8fd6',d:'Comment l’équipe se coordonne et communique.',f:[
+ {sub:'Coordination et ACI'},{k:'roleCoord',l:'Rôle du coordinateur',ty:'area'},{k:'aci',l:'ACI',ty:'area',h:'Ce que l’ACI finance, comment l’équipe s’organise pour remplir les critères.'},
+ {sub:'Temps d’équipe'},{k:'reunions',l:'Réunions et temps d’équipe',ty:'week',h:'Ex. : réunion pluriprofessionnelle le mardi à 13 h'},
+ {sub:'Outils et concertation'},{k:'logiciel',l:'Logiciel partagé',ty:'text'},{k:'rcp',l:'RCP (réunions de concertation pluriprofessionnelle)',ty:'area'},
+ {sub:'Outils de communication internes'},{k:'outils',l:'Outils utilisés',ty:'checks',o:['Doctolib Team','WhatsApp','Plexus','Slack']},{k:'outilsAutres',l:'Autres outils',ty:'text'}]},
+{id:'comm',t:'Outils de communication externe',tab:'COMMUNICATION',c:'#e5559b',d:'Comment la MSP se fait connaître des patients et des partenaires.',f:[
+ {k:'site',l:'Site internet',ty:'text'},{k:'reseaux',l:'Réseaux sociaux',ty:'text'},{k:'brochures',l:'Brochures, affiches, etc.',ty:'area'},{k:'plexus',l:'Plexus santé',ty:'area'}]},
+{id:'partenaires',t:'Partenaires',tab:'PARTENAIRES',c:'#6b7a99',d:'Les interlocuteurs du territoire à connaître.',f:[
+ {sub:'CPTS du secteur'},{k:'cptsNom',l:'Nom de la CPTS',ty:'text'},{k:'cptsPres',l:'Président',ty:'text'},{k:'cptsCoord',l:'Coordinateur',ty:'text'},{k:'cptsContact',l:'Contact',ty:'text'},{k:'cptsSite',l:'Site internet',ty:'text'},{k:'cptsAdh',l:'Adhésion de la MSP (personne morale) à la CPTS',ty:'yn'},
+ {sub:'Collectivités'},{k:'mairie',l:'Mairie, adjoint à la santé',ty:'text'},{k:'comcom',l:'Communauté de communes, coordinateur du CLS ou du service santé',ty:'text'},
+ {sub:'Centre hospitalier de référence'},{k:'ch',l:'Établissement',ty:'text'},{k:'chContact',l:'Contacts utiles',ty:'area',r:3},
+ {sub:'Référents institutionnels'},{k:'ars',l:'Chargé de territoire ARS',ty:'text'},{k:'roc',l:'Référent organisation coordonnée (ROC) CPAM',ty:'text'},{k:'dam',l:'Délégué de l’Assurance Maladie',ty:'text'},
+ {sub:'FEMAS Hauts-de-France'},{k:'femasRef',l:'Référent de territoire',ty:'text'},{k:'femasProj',l:'Projets auxquels la MSP participe',ty:'area',h:'MSP vaccinée, MSP sans tabac, formation PACTE, formation référent qualité…'}]},
+{id:'services',t:'Services techniques',tab:'SERVICES',c:'#1f3c88',d:'Les prestataires à contacter en cas de besoin.',f:[
+ {k:'presta',l:'prestataire',ty:'rows',h:'Informatique, téléphonie, ménage, maintenance, déchets de soins, alarme…',cols:[['type','Type de prestation'],['nom','Prestataire'],['contact','Contact']]}]},
+{id:'urgences',t:'Urgences et numéros utiles',tab:'URGENCES',c:'#d6402f',d:'Les numéros nationaux sont déjà dans le livret. Ajoutez les numéros locaux.',f:[
+ {k:'locaux',l:'numéro local',ty:'rows',h:'Pharmacie de garde, maison médicale de garde, centre hospitalier…',cols:[['nom','Service'],['num','Numéro']]}]}
+];
+const URG=[['15','SAMU'],['17','Police, gendarmerie'],['18','Pompiers'],['112','Numéro d’urgence européen'],['114','Urgences par SMS, personnes sourdes ou malentendantes'],['3919','Violences conjugales et familiales'],['119','Allô enfance en danger'],['3018','Cyberharcèlement (e-Enfance)'],['3020','Harcèlement scolaire'],['116 006','Aide aux victimes (France Victimes)'],['3928','Discriminations'],['3114','Soutien psychologique et prévention du suicide']];
+const ALL=[COV,...S];
+const KEY='livretMSP.v1';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=v=>esc(v).replace(/\n/g,'<br>');
+const blank=f=>f.ty==='rows'?[]:f.ty==='week'?{}:f.ty==='checks'?[]:(f.def||'');
+function fresh(){const o={};for(const s of ALL){o[s.id]={};for(const f of s.f)if(f.k)o[s.id][f.k]=blank(f)}return o}
+function merge(base,src){if(!src||typeof src!=='object')return base;for(const s of ALL){const v=src[s.id];if(!v||typeof v!=='object')continue;for(const f of s.f){if(!f.k||!(f.k in v))continue;const x=v[f.k];
+ if(f.ty==='rows'&&Array.isArray(x))base[s.id][f.k]=x.filter(r=>r&&typeof r==='object').map(r=>Object.fromEntries(f.cols.map(c=>[c[0],String(r[c[0]]??'')])));
+ else if(f.ty==='week'&&x&&typeof x==='object')base[s.id][f.k]=Object.fromEntries(DAYS.map(d=>[d[0],String(x[d[0]]??'')]));
+ else if(f.ty==='checks'&&Array.isArray(x))base[s.id][f.k]=x.filter(o=>f.o.includes(o));
+ else if(f.ty==='logo')base[s.id][f.k]=typeof x==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(x)?x:'';
+ else if(typeof x==='string')base[s.id][f.k]=x}}return base}
+let st=fresh(),cur='couv',hide=false;
+try{const raw=localStorage.getItem(KEY);if(raw){const j=JSON.parse(raw);st=merge(fresh(),j.data||j);hide=!!j.hide}}catch(e){}
+const filled=(f,v)=>f.ty==='rows'?v.some(r=>Object.values(r).some(x=>String(x).trim())):f.ty==='week'?Object.values(v).some(x=>String(x).trim()):f.ty==='checks'?v.length>0:!!String(v||'').trim();
+function pct(s){const fs=s.f.filter(f=>f.k);const n=fs.filter(f=>filled(f,st[s.id][f.k])).length;return Math.round(n*100/fs.length)}
+
+/* ---------- formulaire ---------- */
+function renderNav(){$('nav').innerHTML=ALL.map((s,i)=>`<button type="button" data-sec="${s.id}" aria-current="${s.id===cur}" title="${esc(s.t)}"><i style="background:${s.c}">${i||'C'}</i><small>${pct(s)} %</small></button>`).join('')}
+function input(s,f){const v=st[s.id][f.k];const a=`data-s="${s.id}" data-k="${f.k}"`;const hl=f.h?`<em>${esc(f.h)}</em>`:'';
+ if(f.ty==='text')return `<label class="fl"><span>${esc(f.l)}</span>${hl}<input class="inp" ${a} value="${esc(v)}"></label>`;
+ if(f.ty==='area')return `<label class="fl"><span>${esc(f.l)}</span>${hl}<textarea class="inp" rows="${f.r||4}" ${a}>${esc(v)}</textarea></label>`;
+ if(f.ty==='yn')return `<label class="fl"><span>${esc(f.l)}</span><select class="inp" ${a}>${['','Oui','Non'].map(o=>`<option ${o===v?'selected':''} value="${o}">${o||'Choisir'}</option>`).join('')}</select></label>`;
+ if(f.ty==='week')return `<div class="fl"><span>${esc(f.l)}</span>${hl}<div class="wkf">${DAYS.map(d=>`<label for="w-${s.id}-${f.k}-${d[0]}">${d[1]}</label><input class="inp" id="w-${s.id}-${f.k}-${d[0]}" ${a} data-c="${d[0]}" value="${esc(v[d[0]])}">`).join('')}</div></div>`;
+ if(f.ty==='checks')return `<div class="fl"><span>${esc(f.l)}</span>${f.o.map(o=>`<label class="ck"><input type="checkbox" ${a} data-o="${esc(o)}" ${v.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+ if(f.ty==='logo')return `<div class="fl"><span>${esc(f.l)}</span><em>Image PNG ou JPEG. Elle est réduite automatiquement.</em><div class="logoF">${v?`<img src="${v}" alt="Logo de la MSP">`:''}<button type="button" class="add" style="width:auto;padding:0 16px" data-act="logo">${v?'Changer le logo':'Ajouter le logo'}</button>${v?'<button type="button" class="lk" data-act="nologo">Retirer</button>':''}</div></div>`;
+ if(f.ty==='rows')return `<div class="fl">${hl}${v.map((r,i)=>`<div class="rw">${f.cols.map(c=>{const ia=`${a} data-i="${i}" data-c="${c[0]}"`;return `<label><small>${esc(c[1])}</small>${c[2]==='yn'?`<select class="inp" ${ia}>${['','Oui','Non'].map(o=>`<option ${o===r[c[0]]?'selected':''} value="${o}">${o||'Choisir'}</option>`).join('')}</select>`:`<input class="inp" ${ia} value="${esc(r[c[0]])}">`}</label>`}).join('')}<button type="button" class="lk" data-act="del" data-s="${s.id}" data-k="${f.k}" data-i="${i}">Retirer</button></div>`).join('')}<button type="button" class="add" data-act="add" data-s="${s.id}" data-k="${f.k}">+ Ajouter un ${esc(f.l)}</button></div>`;
+ return ''}
+function renderForm(){const i=ALL.findIndex(s=>s.id===cur),s=ALL[i];
+ $('form').style.setProperty('--c',s.c);
+ $('form').innerHTML=`<div class="sh"><h2 style="color:${s.c}">${i?i+'. ':''}${esc(s.t)}</h2><p>${esc(s.d)}</p></div>`+s.f.map(f=>f.sub?`<h3 class="sub">${esc(f.sub)}</h3>`:input(s,f)).join('')+
+ `<div class="navb">${i?`<button type="button" data-go="${ALL[i-1].id}">← ${esc(ALL[i-1].t)}</button>`:'<span></span>'}${i<ALL.length-1?`<button type="button" data-go="${ALL[i+1].id}">${esc(ALL[i+1].t)} →</button>`:''}</div>`;
+ renderNav()}
+function go(id,scroll){cur=id;renderForm();$('form').closest('.side').scrollTop=0;
+ if(scroll!==false){const p=$('p-'+id);if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
+
+/* ---------- livret ---------- */
+const PH='<span class="ph">à compléter</span>';
+const bars=c=>`<div class="bars ${c}"><i></i><i></i><i></i></div>`;
+const ini=n=>esc(String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())||'?';
+function view(s,f){const v=st[s.id][f.k],ok=filled(f,v),e=ok?'':' empty';
+ if(f.ty==='text')return `<p class="kv${e}"><b>${esc(f.l)} :</b> ${ok?esc(v):PH}</p>`;
+ if(f.ty==='yn')return `<p class="kv${e}"><b>${esc(f.l)} :</b> ${ok?esc(v):PH}</p>`;
+ if(f.ty==='area')return `<div class="ar${e}"><b>${esc(f.l)}</b><p>${ok?nl(v):PH}</p></div>`;
+ if(f.ty==='week'){const ds=DAYS.filter(d=>String(v[d[0]]||'').trim());return `<div class="${e}"><b style="color:#3a4470">${esc(f.l)}</b><table class="wk">${(ds.length?ds:DAYS.slice(0,5)).map(d=>`<tr><td>${d[1]}</td><td>${ok?esc(v[d[0]]):PH}</td></tr>`).join('')}</table></div>`}
+ if(f.ty==='checks'){const o=s.f.find(x=>x.k==='outilsAutres');return `<div class="chips${e}">${ok?v.map(x=>`<span>${esc(x)}</span>`).join(''):PH}</div>`}
+ if(f.ty==='rows'){const rs=ok?v.filter(r=>Object.values(r).some(x=>String(x).trim())):[{},{},{}];
+  if(f.card)return `<div class="pp${e}">${rs.map(r=>`<div class="p1"><span class="av">${r.nom?ini(r.nom):'?'}</span><div><b>${r.nom?esc(r.nom):PH}</b>${f.cols.slice(1).map(c=>r[c[0]]?`<small>${c[2]==='yn'?(r[c[0]]==='Oui'?'Maître de stage universitaire':''):esc(r[c[0]])}</small>`:(ok?'':`<small>${esc(c[1])}</small>`)).join('')}</div></div>`).join('')}</div>`;
+  return `<table class="tb${e}"><tr>${f.cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}</tr>${rs.map(r=>`<tr>${f.cols.map(c=>`<td>${r[c[0]]?nl(r[c[0]]):(ok?'':PH)}</td>`).join('')}</tr>`).join('')}</table>`}
+ return ''}
+function cards(s){const out=[];let g={t:'',f:[]};for(const f of s.f){if(f.sub){if(g.f.length||g.t)out.push(g);g={t:f.sub,f:[]}}else g.f.push(f)}out.push(g);
+ return out.filter(g=>g.f.length).map(g=>{const any=g.f.some(f=>filled(f,st[s.id][f.k]));return `<div class="card${any?'':' empty'}">${g.t?`<h3>${esc(g.t)}</h3>`:''}${g.f.map(f=>view(s,f)).join('')}</div>`}).join('')}
+const foot=n=>`<div class="ft"><span>Livret d’accueil${st.couv.nom?' · '+esc(st.couv.nom):''}</span><b>${n}</b></div>`;
+function welcome(s){const b=st.bienvenue;return `<div class="card"><p>${b.message.trim()?nl(b.message):PH}</p></div><div class="card" style="text-align:right"><p><b>${b.signataire?esc(b.signataire):PH}</b><br>${b.fonction?esc(b.fonction):''}</p></div>`}
+function urgences(s){return `<div class="urg">${URG.map(u=>`<div><strong>${u[0]}</strong><span>${u[1]}</span></div>`).join('')}</div><p style="margin:1em 0">Violences contre les professionnels de santé : signalement et accompagnement sur sante.gouv.fr (rubrique « Tolérance zéro »).</p>${cards(s)}`}
+function house(){const fig=(x,h,col)=>`<circle cx="${x}" cy="${168-h}" r="${h*.13}" fill="${col}"/><rect x="${x-h*.13}" y="${168-h*.82}" width="${h*.26}" height="${h*.82}" rx="${h*.1}" fill="${col}"/>`;
+ return `<svg viewBox="0 0 300 180" aria-hidden="true"><polyline points="22,170 22,96 72,58 122,96 122,170" fill="none" stroke="#e0307a" stroke-width="5" stroke-linejoin="round"/><polyline points="178,170 178,96 228,58 278,96 278,170" fill="none" stroke="#3b4fa0" stroke-width="5" stroke-linejoin="round"/><polyline points="96,170 96,62 150,18 204,62 204,170" fill="none" stroke="#3fa9a3" stroke-width="5" stroke-linejoin="round"/><line x1="10" y1="170" x2="290" y2="170" stroke="#1f2a55" stroke-width="2"/><text x="150" y="58" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f2a55" font-family="Lato,sans-serif">MAISON DE SANTÉ</text><text x="150" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f2a55" font-family="Lato,sans-serif">PLURIPROFESSIONNELLE</text>${fig(45,56,'#1f2a55')}${fig(66,62,'#1f2a55')}${fig(98,48,'#1f2a55')}${fig(132,60,'#1f2a55')}${fig(150,34,'#1f2a55')}${fig(170,64,'#1f2a55')}${fig(192,40,'#1f2a55')}${fig(222,52,'#1f2a55')}${fig(246,46,'#1f2a55')}</svg>`}
+function renderPreview(){const c=st.couv;
+ let h=`<section class="pg cov" id="p-couv" data-sec="couv"><div class="in">${bars('tl')}<div class="logo">${c.logo?`<img src="${c.logo}" alt="Logo">`:'LOGO'}</div><div class="house">${house()}</div><div class="dome"><strong>Livret<br>d’accueil</strong></div><div class="cname">${c.nom?esc(c.nom):'<span>Nom de la MSP</span>'}${c.commune?` <span>· ${esc(c.commune)}</span>`:''}</div></div></section>`;
+ h+=`<section class="pg som" style="--c:#1f3c88"><div class="in">${bars('tr')}<h2 style="color:#1f3c88">Sommaire</h2><ol>${S.map((s,i)=>`<li style="--c:${s.c}"><span>${esc(s.t)}</span><i>${i+1}</i></li>`).join('')}</ol>${bars('bl')}</div></section>`;
+ h+=S.map((s,i)=>`<section class="pg" id="p-${s.id}" data-sec="${s.id}" style="--c:${s.c}"><div class="in"><div class="tab">${s.tab}</div><div class="hd"><span class="num">${i+1}</span><h2>${esc(s.t)}</h2></div>${s.id==='bienvenue'?welcome(s):s.id==='urgences'?urgences(s):cards(s)}${bars('bl')}${foot(i+1)}</div></section>`).join('');
+ $('pv').className=hide?'hide':'';$('pv').innerHTML=h}
+
+/* ---------- enregistrement ---------- */
+let t1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,hide,data:st}));$('status').textContent='Saisie enregistrée sur cet appareil'}catch(e){$('status').textContent='Enregistrement automatique indisponible : pensez à exporter vos données'}}
+function changed(full){$('status').textContent='Enregistrement…';clearTimeout(t1);t1=setTimeout(()=>{save();renderPreview();renderNav()},250);if(full)renderForm()}
+$('form').addEventListener('input',e=>{const el=e.target,d=el.dataset;if(!d.k)return;const o=st[d.s];
+ if(d.i!=null)o[d.k][+d.i][d.c]=el.value;
+ else if(d.o!=null){const a=o[d.k],k=a.indexOf(d.o);if(el.checked&&k<0)a.push(d.o);if(!el.checked&&k>=0)a.splice(k,1)}
+ else if(d.c)o[d.k][d.c]=el.value;
+ else o[d.k]=el.value;
+ changed()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.sec&&b.closest('#nav'))return go(d.sec);
+ if(d.go)return go(d.go);
+ if(d.act==='add'){const f=ALL.find(s=>s.id===d.s).f.find(f=>f.k===d.k);st[d.s][d.k].push(Object.fromEntries(f.cols.map(c=>[c[0],''])));changed(true);const rs=$('form').querySelectorAll(`.rw input[data-k="${d.k}"]`);const n=st[d.s][d.k].length-1;const el=$('form').querySelector(`[data-k="${d.k}"][data-i="${n}"]`);if(el)el.focus();return}
+ if(d.act==='del'){st[d.s][d.k].splice(+d.i,1);return changed(true)}
+ if(d.act==='logo')return $('fLogo').click();
+ if(d.act==='nologo'){st.couv.logo='';return changed(true)}});
+$('pv').addEventListener('click',e=>{const p=e.target.closest('[data-sec]');if(p&&p.dataset.sec!==cur){go(p.dataset.sec,false);if(innerWidth<=900)setView('form')}});
+$('hideEmpty').checked=hide;
+$('hideEmpty').addEventListener('change',e=>{hide=e.target.checked;renderPreview();save()});
+function setView(v){$('wrap').dataset.v=v;for(const b of $('sw').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v)}
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+
+$('fLogo').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=400,k=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k)||m;cv.height=Math.round(img.height*k)||m;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);st.couv.logo=cv.toDataURL('image/png');changed(true)};img.onerror=()=>dialog('Image illisible','Ce fichier n’a pas pu être lu. Essayez avec une image PNG ou JPEG.','',[['Fermer']]);img.src=r.result};r.readAsDataURL(file)});
+
+/* ---------- dialogues, export, import ---------- */
+function dialog(t,p,body,acts){$('dT').textContent=t;$('dP').textContent=p;$('dB').innerHTML=body||'';$('dA').innerHTML=acts.map((a,i)=>`<button type="button" class="btn${a[2]?' main':''}" data-i="${i}">${esc(a[0])}</button>`).join('');$('dlg').hidden=false;
+ $('dA').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=acts[+b.dataset.i];const keep=a[1]&&a[1]()===false;if(!keep)$('dlg').hidden=true};const f=$('dlg').querySelector('textarea,button.main,button');if(f)f.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').hidden=true});
+const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+let dl=null;
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
+if(!inFrame)$('bPrint').hidden=false;
+const slug=()=>(st.couv.nom||'msp').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'msp';
+async function give(name,text,mime){
+ if(dl){try{await dl.save({filename:name,data:new Blob([text],{type:mime})});return}catch(e){}}
+ if(!inFrame){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+ dialog('Copier le contenu','Le téléchargement n’est pas disponible ici. Copiez le texte ci-dessous et collez-le dans un fichier ou un e-mail.',`<textarea readonly id="cpT">${esc(text)}</textarea>`,[['Fermer'],['Copier',()=>{navigator.clipboard.writeText(text).then(()=>{$('dP').textContent='Copié dans le presse-papiers.'},()=>{const t=$('cpT');t.select()});return false},1]])}
+$('bExport').addEventListener('click',()=>{give(`livret-accueil-${slug()}.json`,JSON.stringify({app:'livret-accueil-msp-femas-hdf',version:1,exporte_le:new Date().toLocaleString('fr-FR'),data:st},null,1),'application/json')});
+function livretDoc(){const css=$('livret-css').textContent;const t=`Livret d'accueil${st.couv.nom?' – '+st.couv.nom:''}`;
+ return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet"><style>${css}body{margin:0;background:#8a8fa3;padding:20px 10px}.bar{max-width:640px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font:15px Lato,sans-serif}.bar button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#e0307a;color:#fff;font:700 15px Lato,sans-serif;cursor:pointer}@media print{body{background:none;padding:0}.bar{display:none}}</style></head><body><div class="bar"><span>Pour obtenir un PDF : Imprimer, puis « Enregistrer au format PDF ».</span><button onclick="print()">Imprimer / PDF</button></div><div class="${hide?'hide':''}">${$('pv').innerHTML}</div></body></html>`}
+$('bLivret').addEventListener('click',()=>give(`livret-accueil-${slug()}.html`,livretDoc(),'text/html'));
+$('bPrint').addEventListener('click',()=>{try{print()}catch(e){}});
+function load(text){try{const j=JSON.parse(text);st=merge(fresh(),j.data||j);save();renderPreview();go('couv',false);$('status').textContent='Données importées';return true}catch(e){return false}}
+$('bImport').addEventListener('click',()=>dialog('Importer des données','Choisissez un fichier exporté depuis cet outil, ou collez son contenu. Les données actuelles seront remplacées.','<textarea id="impT" placeholder="Collez ici le contenu du fichier .json"></textarea>',[['Annuler'],['Choisir un fichier',()=>{$('fImp').click()}],['Importer le texte collé',()=>{if(!load($('impT').value)){$('dP').textContent='Ce contenu n’est pas reconnu. Vérifiez qu’il vient bien d’un export de cet outil.';return false}},1]]));
+$('fImp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{if(!load(t))dialog('Fichier non reconnu','Ce fichier ne vient pas d’un export de cet outil.','',[['Fermer']])})});
+$('bReset').addEventListener('click',()=>dialog('Tout effacer ?','Toutes les informations saisies sur cet appareil seront supprimées. Exportez vos données avant si vous voulez les garder.','',[['Annuler'],['Tout effacer',()=>{st=fresh();save();renderPreview();go('couv',false)},1]]));
+
+renderForm();renderPreview();
+}
+</script>
+</body>
+</html>
